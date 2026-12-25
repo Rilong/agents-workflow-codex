@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rh-codex",
+  "version": "0.1.0",
+  "description": "A test-first development workflow with five separate Codex agents.",
+  "author": {
+    "name": "Roman Hnatiuk"
+  },
+  "keywords": ["tdd", "planning", "code-review"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup-agents/SKILL.md",
+      "interface": {
+        "displayName": "RH Codex Workflow",
+        "shortDescription": "Plan and build features test-first",
+        "longDescription": "Guide features and bugs through planning, failing tests, implementation, and review with five separate Codex agents.",
+        "developerName": "Roman Hnatiuk",
+        "category": "Productivity"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "rh-codex-local",
+  "interface": {
+    "displayName": "RH Codex (local)"
+  },
+  "plugins": [
+    {
+      "name": "rh-codex",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
