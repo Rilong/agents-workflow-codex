@@ -6,27 +6,26 @@ The workflow is: request → specification → approved plan and test list → R
 
 ## Install
 
-Add this repository as a marketplace and install the plugin:
+From a checkout, install the plugin and its agents into a project with one command:
+
+```sh
+./install.sh /path/to/project
+```
+
+The script registers this checkout as a local marketplace, installs the plugin, and copies the five TOML agents to the project's `.codex/agents/` directory. Start a new Codex session after installation.
+
+If you install the plugin from GitHub instead, run its `setup-agents` onboarding skill in each project:
 
 ```sh
 codex plugin marketplace add Rilong/agents-workflow-codex
 codex plugin add rh-codex@rh-codex-local
 ```
 
-Run the plugin's `setup-agents` onboarding skill once in each project. It copies the five TOML files to the project's `.codex/agents/` directory. Start a new Codex session after setup. From a local checkout, you can run the installer directly:
-
-```sh
-python3 scripts/install-agents.py /path/to/project
-```
-
-The installer refuses to overwrite a different existing agent definition. Review the conflict before using `--force`.
+`install.sh` refuses to overwrite a different existing agent definition. Review the conflict before using `--force`. The setup skill calls the same script with `--agents-only` so it does not change your marketplace configuration.
 
 ## Develop locally
 
-```sh
-codex plugin marketplace add /path/to/agents-workflow-codex
-codex plugin add rh-codex@rh-codex-local
-```
+Run `./install.sh /path/to/test-project` from your checkout, then start a new Codex session in that project.
 
 The plugin contains native Codex skill and agent files. It does not read or modify the Claude plugin repository. The Claude TDD hook is not included: Codex agent files describe each role's write scope, while the project's permission policy controls enforcement.
 
